@@ -5,26 +5,7 @@
   "results:2026-10-03": true,
   "results:2026-10-04": true,
   "results:2026-10-05": true,
-  "_pending_matches": {
-    "6112359": {
-      "competition_ids": [
-        "73"
-      ],
-      "start_date": "2026-11-26"
-    },
-    "6112542": {
-      "competition_ids": [
-        "10216"
-      ],
-      "start_date": "2026-11-26"
-    },
-    "6112397": {
-      "competition_ids": [
-        "10216"
-      ],
-      "start_date": "2026-11-26"
-    }
-  },
+  "_pending_matches": {},
   "results:2026-10-06": true,
   "results:2026-10-09": true,
   "results:2026-10-10": true,
@@ -65,5 +46,89 @@
   "results:2026-11-22": true,
   "results:2026-11-23": true,
   "results:2026-11-24": true,
-  "results:2026-11-25": true
+  "results:2026-11-25": true,
+  "table:10216:2026/2027:OVERALL": {
+    "fingerprint": "73ddf0015316e0ecaf584b7e0b41dfc1123323af0a221cc9bbfc356a44f76cda",
+    "report_type": "standings",
+    "competition_id": "10216",
+    "season": "2026/2027",
+    "stage": "OVERALL",
+    "stage_status": "completed",
+    "sent_at": "2026-11-27T04:14:09.863630+00:00",
+    "sent": true,
+    "history": [
+      {
+        "fingerprint": "73ddf0015316e0ecaf584b7e0b41dfc1123323af0a221cc9bbfc356a44f76cda",
+        "report_type": "standings",
+        "competition_id": "10216",
+        "season": "2026/2027",
+        "stage": "OVERALL",
+        "stage_status": "completed",
+        "sent_at": "2026-11-27T04:14:09.863630+00:00"
+      }
+    ]
+  },
+  "knockout:10216:2026/2027:پلی‌آف:in_progress": {
+    "fingerprint": "785adc3408cf9819e48dde6314ab7173b93c315d67e9ef3b683945092e40faf8",
+    "report_type": "knockout",
+    "competition_id": "10216",
+    "season": "2026/2027",
+    "stage": "پلی‌آف",
+    "stage_status": "in_progress",
+    "sent_at": "2026-11-27T04:14:12.959986+00:00",
+    "sent": true,
+    "history": [
+      {
+        "fingerprint": "785adc3408cf9819e48dde6314ab7173b93c315d67e9ef3b683945092e40faf8",
+        "report_type": "knockout",
+        "competition_id": "10216",
+        "season": "2026/2027",
+        "stage": "پلی‌آف",
+        "stage_status": "in_progress",
+        "sent_at": "2026-11-27T04:14:12.959986+00:00"
+      }
+    ]
+  },
+  "table:73:2026/2027:OVERALL": {
+    "fingerprint": "d2ac43d5507ff7b338c47f2284d145362ee79b39403028cdf7ba20549c62fb9c",
+    "report_type": "standings",
+    "competition_id": "73",
+    "season": "2026/2027",
+    "stage": "OVERALL",
+    "stage_status": "completed",
+    "sent_at": "2026-11-27T04:14:16.948758+00:00",
+    "sent": true,
+    "history": [
+      {
+        "fingerprint": "d2ac43d5507ff7b338c47f2284d145362ee79b39403028cdf7ba20549c62fb9c",
+        "report_type": "standings",
+        "competition_id": "73",
+        "season": "2026/2027",
+        "stage": "OVERALL",
+        "stage_status": "completed",
+        "sent_at": "2026-11-27T04:14:16.948758+00:00"
+      }
+    ]
+  },
+  "knockout:73:2026/2027:پلی‌آف:in_progress": {
+    "fingerprint": "8f74e644af2b222b5ae8f95329e4d3909eb5391a1bd110c9ca05856724fa9d01",
+    "report_type": "knockout",
+    "competition_id": "73",
+    "season": "2026/2027",
+    "stage": "پلی‌آف",
+    "stage_status": "in_progress",
+    "sent_at": "2026-11-27T04:14:19.658888+00:00",
+    "sent": true,
+    "history": [
+      {
+        "fingerprint": "8f74e644af2b222b5ae8f95329e4d3909eb5391a1bd110c9ca05856724fa9d01",
+        "report_type": "knockout",
+        "competition_id": "73",
+        "season": "2026/2027",
+        "stage": "پلی‌آف",
+        "stage_status": "in_progress",
+        "sent_at": "2026-11-27T04:14:19.658888+00:00"
+      }
+    ]
+  }
 }
