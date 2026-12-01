@@ -42,6 +42,9 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Test fixture poster page publishing
+        run: python -m unittest -v test_fixture_pages.py
+
       - name: Generate and publish today's fixtures
         env:
           TELEGRAMBOT: ${{ secrets.TELEGRAMBOT }}
