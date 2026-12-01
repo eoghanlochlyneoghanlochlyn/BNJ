@@ -6,7 +6,9 @@ on:
       - main
     paths:
       - "main.py"
+      - "telegram.py"
       - "test_fixture_pages.py"
+      - "test_telegram_album.py"
       - ".github/workflows/test-fixture-pages.yml"
   workflow_dispatch:
 
@@ -20,5 +22,5 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Run fixture page regression tests
-        run: python -m unittest -v test_fixture_pages.py
+      - name: Run fixture page and Telegram album regression tests
+        run: python -m unittest -v test_fixture_pages.py test_telegram_album.py
