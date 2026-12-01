@@ -1,4 +1,4 @@
-"""Regression tests for sending every page of the daily fixture poster."""
+"""Regression tests for collecting and publishing every fixture poster page."""
 
 import tempfile
 import unittest
@@ -21,20 +21,21 @@ class FixturePagePublishingTests(unittest.TestCase):
 
     def test_collects_all_pages_in_numeric_order(self):
         self.touch("fixtures.png")
-        self.touch("fixtures-10.png")
-        self.touch("fixtures-2.png")
+        for page_number in range(10, 1, -1):
+            self.touch(f"fixtures-{page_number}.png")
         self.touch("fixtures-preview.png")
 
         pages = main._collect_fixture_pages(self.output)
 
         self.assertEqual(
             [path.name for path in pages],
-            ["fixtures.png", "fixtures-2.png", "fixtures-10.png"],
+            ["fixtures.png", *(f"fixtures-{number}.png" for number in range(2, 11))],
         )
 
     def test_rejects_missing_intermediate_page(self):
         self.touch("fixtures.png")
-        self.touch("fixtures-3.png")
+        self.touch("fixtures-2.png")
+        self.touch("fixtures-4.png")
 
         with self.assertRaisesRegex(RuntimeError, "incomplete"):
             main._collect_fixture_pages(self.output)
