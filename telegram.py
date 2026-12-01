@@ -12,6 +12,20 @@ API = "https://api.telegram.org"
 MAX_PHOTO_DIMENSION_SUM = 10000
 MAX_PHOTO_RATIO = 20
 MAX_MEDIA_GROUP_SIZE = 10
+CHANNEL_SIGNATURE = "@Hooshball"
+
+
+def _append_channel_signature(caption: str) -> str:
+    """Add the channel handle once at the end of a poster caption."""
+    text = str(caption or "").rstrip()
+
+    if not text:
+        return CHANNEL_SIGNATURE
+
+    if text.splitlines()[-1].strip() == CHANNEL_SIGNATURE:
+        return text
+
+    return f"{text}\n\n{CHANNEL_SIGNATURE}"
 
 
 def _prepare_photo_parts(path: Path, temp_dir: Path) -> list[Path]:
@@ -138,6 +152,8 @@ def send_photo(path: Path, caption: str = "") -> None:
     if not token or not chat_id:
         raise RuntimeError("Missing TELEGRAMBOT or TELEGRAMCHANNEL GitHub secret.")
 
+    caption = _append_channel_signature(caption)
+
     with tempfile.TemporaryDirectory(prefix="telegram-photo-") as temp:
         parts = _prepare_photo_parts(path, Path(temp))
         for index, part in enumerate(parts):
@@ -157,6 +173,8 @@ def send_photos(paths: list[Path], caption: str = "") -> None:
         raise RuntimeError("Missing TELEGRAMBOT or TELEGRAMCHANNEL GitHub secret.")
     if not paths:
         raise ValueError("No photos to send.")
+
+    caption = _append_channel_signature(caption)
 
     with tempfile.TemporaryDirectory(prefix="telegram-photos-") as temp:
         prepared: list[Path] = []
