@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
       - name: Install probe dependency
         run: pip install requests
-      - name: Probe current public FotMob HTML pages
+      - name: Probe dated FotMob fixtures and match HTML pages
         env:
           PROBE_DATE: ${{ inputs.date }}
         run: python tools/probe_fotmob_web.py
