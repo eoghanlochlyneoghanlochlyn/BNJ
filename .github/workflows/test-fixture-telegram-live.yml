@@ -1,0 +1,30 @@
+name: BNJ Telegram Album Smoke Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_send:
+        description: "Send a clearly labeled two-image test album to the Telegram channel"
+        required: true
+        default: false
+        type: boolean
+
+jobs:
+  send-test-album:
+    if: ${{ inputs.confirm_send }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Send clearly labeled test album to Telegram
+        env:
+          TELEGRAMBOT: ${{ secrets.TELEGRAMBOT }}
+          TELEGRAMCHANNEL: ${{ secrets.TELEGRAMCHANNEL }}
+        run: python test_fixture_telegram_live.py
