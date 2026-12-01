@@ -121,11 +121,13 @@ def inspect(url: str, kind: str) -> tuple[bool, list[str], list[str]]:
 
 
 def main():
-    homepage = f"{BASE}/en"
-    ok_fixtures, match_ids, match_urls = inspect(homepage, "fixtures")
-    ok_standings, _, _ = inspect(
+    fixture_url = f"{BASE}/en/matches?date=20261201"
+    ok_fixtures, match_ids, match_urls = inspect(fixture_url, "fixtures")
+    ok_standings, _, standings_urls = inspect(
         f"{BASE}/leagues/47/overview/premier-league", "standings"
     )
+    if not match_urls:
+        match_urls = standings_urls
     ok_match = False
     if match_urls:
         ok_match, _, _ = inspect(f"{BASE}{match_urls[0]}", "match")
