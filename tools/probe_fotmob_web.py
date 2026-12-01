@@ -53,9 +53,10 @@ def walk(node: Any, path="$"):
                 yield from walk(value, f"{path}[{index}]")
 
 
-def summarize(payload: Any, kind: str) -> tuple[bool, list[str], list[str]]:
+def summarize(payload: Any, kind: str) -> tuple[bool, list[str], list[str], list[str]]:
     paths = []
     match_ids = []
+    match_urls = []
     for path, obj in walk(payload):
         keys = set(obj)
         if kind == "fixtures" and isinstance(obj.get("matches"), list) and obj["matches"]:
@@ -65,6 +66,9 @@ def summarize(payload: Any, kind: str) -> tuple[bool, list[str], list[str]]:
                     mid = item.get("id") or item.get("matchId")
                     if mid is not None and str(mid) not in match_ids:
                         match_ids.append(str(mid))
+                    page_url = item.get("pageUrl") or item.get("url")
+                    if isinstance(page_url, str) and page_url.startswith("/matches/") and page_url not in match_urls:
+                        match_urls.append(page_url)
         if kind == "standings":
             for key in ("table", "tables", "standings", "allTables", "leagueTable"):
                 value = obj.get(key)
@@ -73,10 +77,10 @@ def summarize(payload: Any, kind: str) -> tuple[bool, list[str], list[str]]:
         if kind == "match":
             if "header" in keys and ("content" in keys or "general" in keys):
                 paths.append(path)
-    return bool(paths), paths[:12], match_ids[:5]
+    return bool(paths), paths[:12], match_ids[:5], match_urls[:5]
 
 
-def inspect(url: str, kind: str) -> tuple[bool, list[str]]:
+def inspect(url: str, kind: str) -> tuple[bool, list[str], list[str]]:
     print(f"\n[PROBE] {kind}: {url}")
     try:
         response = requests.get(url, headers=HEADERS, timeout=35)
@@ -84,7 +88,7 @@ def inspect(url: str, kind: str) -> tuple[bool, list[str]]:
         response.raise_for_status()
     except requests.RequestException as exc:
         print(f"[FAIL] request: {exc}")
-        return False, []
+        return False, [], []
 
     html = response.text
     print(f"[HTML] next_data_marker={'__NEXT_DATA__' in html}; app_state_marker={'__next' in html.lower()}; html_title={re.search(r'<title[^>]*>(.*?)</title>', html, re.I|re.S).group(1).strip()[:120] if re.search(r'<title[^>]*>(.*?)</title>', html, re.I|re.S) else 'missing'}")
@@ -104,27 +108,32 @@ def inspect(url: str, kind: str) -> tuple[bool, list[str]]:
     print(f"[SCRIPTS] total={len(parser.scripts)}; embedded_json={len(payloads)}")
     success = False
     discovered_ids = []
+    discovered_urls = []
     for label, payload in payloads:
-        ok, paths, ids = summarize(payload, kind)
+        ok, paths, ids, urls = summarize(payload, kind)
         print(f"[DATA] {label}: relevant={ok}; paths={paths or 'none'}")
         success = success or ok
         discovered_ids.extend(x for x in ids if x not in discovered_ids)
+        discovered_urls.extend(x for x in urls if x not in discovered_urls)
     if not payloads:
         print(f"[HTML] raw markers: matches={'matches' in html.lower()}, standings={'standings' in html.lower()}, leagueTable={'leagueTable' in html}")
-    return success, discovered_ids
+    return success, discovered_ids, discovered_urls
 
 
 def main():
-    today = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d")
-    date = __import__("os").environ.get("PROBE_DATE", today)
-    ok_fixtures, match_ids = inspect(f"{BASE}/matches?date={date}", "fixtures")
-    ok_standings, _ = inspect(f"{BASE}/leagues?id=47", "standings")
+    homepage = f"{BASE}/en"
+    ok_fixtures, match_ids, match_urls = inspect(homepage, "fixtures")
+    ok_standings, _, _ = inspect(
+        f"{BASE}/leagues/47/overview/premier-league", "standings"
+    )
     ok_match = False
-    if match_ids:
-        ok_match, _ = inspect(f"{BASE}/match/{match_ids[0]}", "match")
+    if match_urls:
+        ok_match, _, _ = inspect(f"{BASE}{match_urls[0]}", "match")
+    elif match_ids:
+        print(f"\\n[PROBE] match detail skipped: ID found ({match_ids[0]}) but no canonical match page URL")
     else:
-        print("\n[PROBE] match detail skipped: no match ID extracted from fixtures HTML")
-    print("\n[SUMMARY]")
+        print("\\n[PROBE] match detail skipped: no match data extracted from homepage HTML")
+    print("\\n[SUMMARY]")
     print(f"fixtures_html_data={'PASS' if ok_fixtures else 'FAIL'}")
     print(f"standings_html_data={'PASS' if ok_standings else 'FAIL'}")
     print(f"match_details_html_data={'PASS' if ok_match else 'FAIL/SKIPPED'}")
