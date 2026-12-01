@@ -21,7 +21,7 @@ HEADERS = {
 }
 TIMEOUT = 25
 LEAGUE_ID = os.getenv("FOTMOB_TEST_LEAGUE_ID", "47")
-MATCH_ID_OVERRIDE = os.getenv("FOTMOB_TEST_MATCH_ID", "").strip()
+MATCH_ID_OVERRIDE = os.getenv("FOTMOB_TEST_MATCH_ID", "").strip() or "6545819"
 DATE = os.getenv("FOTMOB_TEST_DATE") or dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d")
 
 
