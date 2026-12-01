@@ -1,0 +1,33 @@
+name: BNJ FotMob Web Fallback Probe
+
+on:
+  push:
+    branches:
+      - test/fotmob-web-fallback-probe
+    paths:
+      - "tools/probe_fotmob_web.py"
+      - ".github/workflows/fotmob-web-fallback-probe.yml"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Fixture date YYYYMMDD (optional)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install probe dependency
+        run: pip install requests
+      - name: Probe public FotMob HTML pages
+        env:
+          PROBE_DATE: ${{ inputs.date }}
+        run: python tools/probe_fotmob_web.py
