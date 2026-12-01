@@ -1,0 +1,24 @@
+name: BNJ Fixture Page Tests
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "main.py"
+      - "test_fixture_pages.py"
+      - ".github/workflows/test-fixture-pages.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run fixture page regression tests
+        run: python -m unittest -v test_fixture_pages.py
