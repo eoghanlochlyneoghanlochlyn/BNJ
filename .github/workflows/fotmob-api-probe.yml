@@ -1,0 +1,41 @@
+name: FotMob API endpoint probe
+
+on:
+  push:
+    branches:
+      - test/fotmob-api-client
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "UTC date YYYYMMDD (optional)"
+        required: false
+        type: string
+      league_id:
+        description: "FotMob league ID"
+        required: false
+        default: "47"
+        type: string
+      match_id:
+        description: "Optional specific match ID for matchDetails"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install requests
+        run: python -m pip install requests
+      - name: Probe FotMob endpoints
+        env:
+          FOTMOB_TEST_DATE: ${{ inputs.date }}
+          FOTMOB_TEST_LEAGUE_ID: ${{ inputs.league_id || '47' }}
+          FOTMOB_TEST_MATCH_ID: ${{ inputs.match_id }}
+        run: python scripts/fotmob_api_probe.py
